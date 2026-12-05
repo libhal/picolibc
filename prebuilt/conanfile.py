@@ -81,7 +81,7 @@ class PrebuiltGccPicolibc(ConanFile):
             flags += [f"--crt0={str(self.options.crt0)}"]
 
         self.cpp_info.exelinkflags = flags
-        self.cpp_info.cppflags = flags
+        self.cpp_info.cxxflags = flags
         self.cpp_info.cflags = flags
 
         self.output.info(f"link flags: {self.cpp_info.exelinkflags}")
