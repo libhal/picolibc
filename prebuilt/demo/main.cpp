@@ -1,6 +1,13 @@
 #include <cstdio>
-#include <errno.h>
-#include <sys/types.h>
+
+namespace {
+int discard(char, FILE*)
+{
+  return 0;
+}
+
+FILE output = FDEV_SETUP_STREAM(discard, nullptr, nullptr, _FDEV_SETUP_WRITE);
+}  // namespace
 
 int
 main()
@@ -12,6 +19,12 @@ main()
 
 extern "C"
 {
-  struct _reent* _impure_ptr = nullptr;
-  void _exit(int) {}
+  // picolibc leaves stdout and _exit to the application, or to an oslib
+  FILE* const stdout = &output;
+
+  [[gnu::used]] [[noreturn]] void _exit(int)
+  {
+    while (true) {
+    }
+  }
 }
